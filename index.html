@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>綠膳 — 健康餐盒</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --fresh: #22c55e;
+      --fresh-light: #4ade80;
+      --fresh-pale: #dcfce7;
+      --cream: #f8faf8;
+      --white: #ffffff;
+      --text: #1a2e1a;
+      --gray: #888;
+      --border: #d1fae5;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(248,250,248,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: 'Noto Sans TC', sans-serif; font-size: 22px; font-weight: 700; color: var(--fresh); text-decoration: none; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--fresh); }
+    .nav-cta { background: var(--fresh); color: var(--white) !important; padding: 9px 22px; border-radius: 100px; font-size: 13px !important; font-weight: 600 !important; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--fresh-light); }
+
+    .hero { min-height: 100vh; display: flex; align-items: center; background: var(--white); padding: 0 48px; }
+    .hero-content { flex: 1; max-width: 560px; padding: 120px 0; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--fresh-pale); color: var(--fresh); font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; }
+    .hero h1 { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(40px, 6vw, 64px); font-weight: 700; line-height: 1.2; color: var(--text); margin-bottom: 20px; }
+    .hero h1 em { font-style: normal; color: var(--fresh); }
+    .hero-sub { font-size: 16px; color: var(--gray); font-weight: 300; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-green { background: var(--fresh); color: var(--white); padding: 14px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-green:hover { background: var(--fresh-light); transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid var(--fresh); color: var(--fresh); padding: 14px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-outline:hover { background: var(--fresh-pale); }
+    .hero-img-col { flex: 1; display: flex; justify-content: center; align-items: center; padding: 120px 0; }
+    .hero-img { width: 100%; max-width: 480px; aspect-ratio: 4/5; object-fit: cover; border-radius: 24px; box-shadow: 0 40px 80px rgba(34,197,94,0.12); }
+
+    .marquee-strip { background: var(--fresh); padding: 12px 0; overflow: hidden; }
+    .marquee-track { display: flex; gap: 60px; animation: marquee 25s linear infinite; white-space: nowrap; }
+    .marquee-strip span { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .features { padding: 100px 48px; background: var(--white); }
+    .features-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .feature-card { background: var(--cream); border-radius: 16px; padding: 32px; text-align: center; }
+    .feature-icon { font-size: 32px; margin-bottom: 16px; }
+    .feature-card h3 { font-family: 'Noto Sans TC', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .feature-card p { font-size: 13px; color: var(--gray); }
+
+    .menu-section { padding: 100px 48px; background: var(--cream); }
+    .section-header { max-width: 1100px; margin: 0 auto 56px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .section-header h2 { font-family: 'Noto Sans TC', sans-serif; font-size: 32px; font-weight: 700; color: var(--text); }
+    .section-header p { font-size: 15px; color: var(--gray); margin-top: 6px; }
+    .menu-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .menu-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(34,197,94,0.1); }
+    .menu-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    .menu-card-body { padding: 24px; }
+    .menu-tags { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .menu-tag { background: var(--fresh-pale); color: var(--fresh); font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 100px; }
+    .menu-card h3 { font-family: 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .menu-card p { font-size: 13px; color: var(--gray); margin-bottom: 16px; }
+    .menu-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .menu-cal { font-size: 12px; color: var(--gray); }
+    .menu-cal strong { color: var(--fresh); }
+    .menu-price { font-size: 20px; font-weight: 700; color: var(--fresh); }
+
+    .subscribe { background: var(--fresh); padding: 80px 48px; }
+    .subscribe-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .subscribe-inner h2 { font-family: 'Noto Sans TC', sans-serif; font-size: clamp(24px, 4vw, 40px); font-weight: 700; color: var(--white); margin-bottom: 16px; }
+    .subscribe-inner p { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 32px; }
+    .btn-white { background: var(--white); color: var(--fresh); padding: 14px 32px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; }
+    .btn-white:hover { background: var(--cream); transform: translateY(-1px); }
+
+    .locations { padding: 100px 48px; background: var(--white); }
+    .locations-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .location-card { background: var(--cream); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+    .location-card h3 { font-family: 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .location-card p { font-size: 14px; color: var(--gray); margin-bottom: 4px; }
+    .location-status { margin-top: 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fresh-light); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+    footer { background: var(--text); padding: 64px 48px 32px; }
+    .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .nav-logo { font-size: 24px; display: inline-block; margin-bottom: 16px; }
+    .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.8; }
+    .footer-col h4 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fresh-light); margin-bottom: 20px; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: rgba(255,255,255,0.3); display: flex; justify-content: space-between; }
+
+    @media (max-width: 768px) {
+      nav { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hero { flex-direction: column; padding: 0 24px; }
+      .hero-content { padding: 120px 0 40px; }
+      .hero-img-col { padding: 0 0 60px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .menu-grid, .locations-grid { grid-template-columns: 1fr; }
+      .section-header { flex-direction: column; gap: 12px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">綠膳</a>
+  <ul class="nav-links">
+    <li><a href="#features">特色</a></li>
+    <li><a href="#menu">餐盒</a></li>
+    <li><a href="#subscribe">訂閱</a></li>
+    <li><a href="#order" class="nav-cta">立即訂購</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🥗 健康餐盒 · 台北</div>
+    <h1>吃得乾淨<br><em>活得更輕</em></h1>
+    <p class="hero-sub">每一份餐盒都是當天備料、低鹽低油烹調，營養師把關熱量，讓你吃飽、吃對、不發胖。</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-green">立即訂購</a>
+      <a href="#menu" class="btn-outline">查看餐盒</a>
+    </div>
+  </div>
+  <div class="hero-img-col">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="健康餐盒">
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>🥗 營養師把關 &nbsp;&nbsp;🔥 當天備料 &nbsp;&nbsp;🍚 低 GI 碳水 &nbsp;&nbsp;🥬 有機蔬菜 &nbsp;&nbsp;📦 每日訂閱 &nbsp;&nbsp;🚴 外送全台</span>
+    <span>🥗 營養師把關 &nbsp;&nbsp;🔥 當天備料 &nbsp;&nbsp;🍚 低 GI 碳水 &nbsp;&nbsp;🥬 有機蔬菜 &nbsp;&nbsp;📦 每日訂閱 &nbsp;&nbsp;🚴 外送全台</span>
+  </div>
+</div>
+
+<section class="features" id="features">
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>營養師把關</h3>
+      <p>每一份餐盒由營養師計算熱量與三大營養素比例</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌿</div>
+      <h3>當天備料</h3>
+      <p>不隔夜、不添加防腐劑，每份都是當日製作</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚖️</div>
+      <h3>精準熱量</h3>
+      <p>每份 450-650 大卡，標示清楚，讓你掌握攝取量</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚴</div>
+      <h3>每日外送</h3>
+      <p>台北市 11:00-13:00 熱配送，新竹以南黑貓隔日達</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <div>
+      <h2>精選餐盒</h2>
+      <p>每一份都附上今日蔬菜 + 優質蛋白 + 低 GI 碳水</p>
+    </div>
+    <a href="#" style="color:var(--fresh);font-size:14px;font-weight:600;text-decoration:none;">完整菜單 →</a>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="嫩煎雞胸">
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">蛋白質</span>
+          <span class="menu-tag">低脂</span>
+        </div>
+        <h3>嫩煎雞胸配藜麥</h3>
+        <p>舒肥雞胸 + 紅藜麥 + 烤時蔬 + 酪梨醬</p>
+        <div class="menu-bottom">
+          <span class="menu-cal"><strong>520</strong> 大卡</span>
+          <span class="menu-price">NT$ 165</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="鮭魚蔬菜">
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">Omega-3</span>
+          <span class="menu-tag">優脂</span>
+        </div>
+        <h3>香煎鮭魚配地瓜</h3>
+        <p>挪威鮭魚 + 紫心地瓜 + 青花菜 + 檸檬汁</p>
+        <div class="menu-bottom">
+          <span class="menu-cal"><strong>580</strong> 大卡</span>
+          <span class="menu-price">NT$ 185</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=600&q=80" alt="豆腐漢堡">
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">植物性</span>
+          <span class="menu-tag">高纖</span>
+        </div>
+        <h3>豆腐漢堡排配糙米</h3>
+        <p>手工豆腐排 + 糙米飯 + 涼拌海帶芽</p>
+        <div class="menu-bottom">
+          <span class="menu-cal"><strong>450</strong> 大卡</span>
+          <span class="menu-price">NT$ 145</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="牛肉飯">
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">鐵質</span>
+          <span class="menu-tag">元氣</span>
+        </div>
+        <h3>烤牛肉配烤蔬菜</h3>
+        <p>澳洲草飼牛排 + 烤南瓜 + 羽衣甘藍</p>
+        <div class="menu-bottom">
+          <span class="menu-cal"><strong>610</strong> 大卡</span>
+          <span class="menu-price">NT$ 195</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1551248429-40975aa4de74?w=600&q=80" alt="沙拉碗">
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">輕食</span>
+          <span class="menu-tag">低碳</span>
+        </div>
+        <h3>超級沙拉碗</h3>
+        <p>菠菜 + 雞蛋 + 鷹嘴豆 + 葵花籽 + 凱薩醬</p>
+        <div class="menu-bottom">
+          <span class="menu-cal"><strong>380</strong> 大卡</span>
+          <span class="menu-price">NT$ 135</span>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="海鮮碗">
+      <div class="menu-card-body">
+        <div class="menu-tags">
+          <span class="menu-tag">海鮮</span>
+          <span class="menu-tag">高蛋白</span>
+        </div>
+        <h3>蝦仁糙米碗</h3>
+        <p>白蝦 + 糙米 + 毛豆 + 酪梨 + 芥末醬</p>
+        <div class="menu-bottom">
+          <span class="menu-cal"><strong>490</strong> 大卡</span>
+          <span class="menu-price">NT$ 175</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="subscribe" id="subscribe">
+  <div class="subscribe-inner">
+    <h2>每週訂閱，省更多</h2>
+    <p>一次訂購 5 盒享 95 折，10 盒享 9 折。每日不同餐盒，不會吃膩。<br>台北市週一至週五熱配送到公司，午餐不再煩惱。</p>
+    <a href="#" class="btn-white">了解訂閱方案 →</a>
+  </div>
+</section>
+
+<section class="locations" id="locations">
+  <div class="locations-grid">
+    <div class="location-card">
+      <h3>台北・信義店</h3>
+      <p>台北市信義區忠孝東路五段 68 號</p>
+      <p>捷運市政府站 3 號出口步行 4 分鐘</p>
+      <p>10:00 - 20:00（取餐 / 外送）</p>
+      <div class="location-status"><span class="status-dot"></span><span style="color:var(--fresh)">營業中</span></div>
+    </div>
+    <div class="location-card">
+      <h3>台北・南京店</h3>
+      <p>台北市中山區南京東路三段 218 號</p>
+      <p>捷運南京復興站步行 3 分鐘</p>
+      <p>10:00 - 19:30</p>
+      <div class="location-status"><span class="status-dot"></span><span style="color:var(--fresh)">營業中</span></div>
+    </div>
+    <div class="location-card">
+      <h3>新北・板橋店</h3>
+      <p>新北市板橋區中山路一段 168 號</p>
+      <p>捷運府中站步行 5 分鐘</p>
+      <p>10:30 - 19:00</p>
+      <div class="location-status"><span class="status-dot" style="background:#facc15"></span><span style="color:#facc15">明日 10:30</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">綠膳</a>
+      <p>吃得乾淨，活得更輕。每一份餐盒都是營養師把關，讓健康成為一種日常習慣。</p>
+    </div>
+    <div class="footer-col">
+      <h4>餐盒</h4>
+      <ul>
+        <li><a href="#">蛋白質系列</a></li>
+        <li><a href="#">輕食沙拉</a></li>
+        <li><a href="#">海鮮系列</a></li>
+        <li><a href="#">訂閱方案</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>聯絡</h4>
+      <ul>
+        <li><a href="mailto:hello@greens meal.tw">hello@greensmeal.tw</a></li>
+        <li><a href="#">LINE 官方</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 綠膳 GreensMeal. All rights reserved.</span>
+    <span>全台 3 店・每日新鮮</span>
+  </div>
+</footer>
+
+</body>
+</html>
